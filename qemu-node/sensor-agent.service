@@ -1,0 +1,17 @@
+[Unit]
+Description=SSA Sensor Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env python3 /opt/ssa-sensor/sensor-agent.py
+Restart=always
+RestartSec=10
+
+Environment=SSA_API_URL=http://10.0.2.2:8000
+Environment=SSA_SENSOR_ID=arm-sensor-01
+Environment=SSA_SENSOR_INTERVAL=60
+
+[Install]
+WantedBy=multi-user.target
